@@ -1,0 +1,627 @@
+--[[
+    ZERONILDEV | The Strongest Battlegrounds Script
+    Rebrand: ZeronilDev
+    Key: ZeroDev
+]]
+
+local unpack_ = unpack or table.unpack
+
+game:IsLoaded()
+
+local t1 = {}
+
+repeat
+	wait()
+	t1.value1 = game:IsLoaded()
+until t1.value1
+
+local t2 = {
+	value1 = loadstring(game:HttpGet("https://raw.nebulasoftworks.xyz/luna", true))()
+}
+local value1 = t2.value1
+local v5 = value1.CreateWindow(value1, {
+	Name = "Zeronildev",
+	Subtitle = "By ZeronilDev",
+	LogoID = "82795327169782",
+	LoadingEnabled = true,
+	LoadingTitle = "Zeronildev Script",
+	LoadingSubtitle = "| By ZeronilDev",
+	ConfigSettings = {
+		RootFolder = nil,
+		ConfigFolder = "Zeronildev"
+	},
+	KeySystem = true,
+	KeySettings = {
+		Title = "Zeronildev Key",
+		Subtitle = "Key System",
+		Note = "Key: ZeroDev",
+		SaveInRoot = false,
+		SaveKey = true,
+		Key = { "ZeroDev" },
+		SecondAction = {
+			Enabled = false,
+			Type = "Link",
+			Parameter = ""
+		}
+	}
+})
+
+t2.value2 = game:GetService("Players")
+t2.value3 = t2.value2.LocalPlayer
+t2.value4 = t2.value3.Name
+t2.value5 = t2.value3.UserId
+t2.value6 = t2.value3.Character or t2.value3.CharacterAdded:Wait()
+t2.value7 = t2.value6:WaitForChild("Humanoid")
+t2.value8 = t2.value6:WaitForChild("HumanoidRootPart")
+t2.value9 = game:GetService("RunService")
+t2.value10 = game:GetService("UserInputService")
+t2.value11 = game:GetService("Workspace")
+t2.value12 = game:GetService("ReplicatedStorage")
+
+(function()
+	local attribute = t2.value11:GetAttribute("VIPServer")
+	local value5 = t2.value5
+
+	if attribute ~= tostring(value5) then
+		t2.value11:SetAttribute("VIPServer", unpack_({ tostring(t2.value5) }))
+	end
+
+	if t2.value11:GetAttribute("VIPServerOwner") ~= t2.value4 then
+		t2.value11:SetAttribute("VIPServerOwner", t2.value4)
+	end
+
+	if t2.value3:GetAttribute("ExtraSlots") == nil then
+		t2.value3:SetAttribute("ExtraSlots", false)
+	end
+
+	if t2.value3:GetAttribute("EmoteSearchBar") == nil then
+		t2.value3:SetAttribute("EmoteSearchBar", false)
+	end
+
+	if t2.value11:GetAttribute("NoDashCooldown") == nil then
+		t2.value11:SetAttribute("NoDashCooldown", false)
+	end
+
+	if t2.value11:GetAttribute("NoFatigue") ~= nil then
+		return
+	end
+
+	t2.value11:SetAttribute("NoFatigue", false)
+end)()
+
+v5:CreateHomeTab({
+	SupportedExecutors = {
+		"Xeno",
+		"Krnl",
+		"Solara",
+		"Velocity",
+		"Wave",
+		"Delta",
+		"Arceus",
+		"Ronix",
+		"Swift",
+		"Cloudy"
+	},
+	DiscordInvite = "nil",
+	Icon = 1
+})
+
+local v8 = v5.CreateTab(v5, {
+	Name = "Main",
+	Icon = "view_in_ar",
+	ImageSource = "Material",
+	ShowTitle = false
+})
+
+t2.value13 = nil
+t2.value14 = 25
+
+local WalkSpeed = t2.value7.WalkSpeed
+
+t2.value15 = v8:CreateLabel({
+	Text = "Current WalkSpeed: " .. tostring(WalkSpeed),
+	Style = 2
+})
+
+function t2.value16()
+	local value15 = t2.value15
+	local WalkSpeed2 = t2.value7.WalkSpeed
+
+	value15:Set("Current WalkSpeed: " .. tostring(WalkSpeed2))
+end
+
+t2.value16()
+t2.value17 = t2.value7:GetPropertyChangedSignal("WalkSpeed"):Connect(t2.value16)
+
+v8.CreateToggle(v8, {
+	Name = "Loop WalkSpeed",
+	Description = "Keep WalkSpeed at the slider value",
+	CurrentValue = false,
+	Callback = function(p1)
+		if p1 then
+			if t2.value13 then
+				t2.value13:Disconnect()
+			end
+
+			t2.value13 = t2.value9.Heartbeat:Connect(function()
+				t2.value7.WalkSpeed = t2.value14
+			end)
+
+			return
+		end
+
+		if not t2.value13 then
+			t2.value7.WalkSpeed = 25
+
+			return
+		end
+
+		t2.value13:Disconnect()
+		t2.value7.WalkSpeed = 25
+	end
+}, "LoopWalkSpeedToggle")
+
+v8:CreateSlider({
+	Name = "Loop WalkSpeed",
+	Range = { 0, 200 },
+	Increment = 1,
+	CurrentValue = t2.value7.WalkSpeed,
+	Callback = function(p2)
+		t2.value14 = p2
+	end
+}, "LoopWalkSpeedSlider")
+
+v8:CreateDivider()
+t2.value18 = nil
+t2.value19 = 0.1
+v8:CreateToggle({
+	Name = "CFrame Speed",
+	Description = "Move using CFrame instead of Humanoid WalkSpeed",
+	CurrentValue = false,
+	Callback = function(p3)
+		if p3 then
+			if t2.value18 then
+				t2.value18:Disconnect()
+			end
+
+			t2.value18 = t2.value9.Heartbeat:Connect(function()
+				if t2.value7.MoveDirection.Magnitude > 0 then
+					t2.value6:TranslateBy(t2.value7.MoveDirection * t2.value19)
+				else
+					t2.value6:TranslateBy(t2.value7.MoveDirection)
+				end
+			end)
+
+			return
+		end
+
+		if not t2.value18 then
+			return
+		end
+
+		t2.value18:Disconnect()
+	end
+}, "CFrameSpeedToggle")
+
+v8:CreateSlider({
+	Name = "CFrame Speed",
+	Range = { 0, 10 },
+	Increment = 0.01,
+	CurrentValue = 0.1,
+	Callback = function(p4)
+		t2.value19 = p4
+	end
+}, "CFrameSpeedSlider")
+
+v8:CreateDivider()
+t2.value20 = nil
+t2.value21 = 50
+
+local tostring_ = tostring
+local value7 = t2.value7
+
+t2.value22 = v8.CreateLabel(v8, {
+	Text = "Current JumpPower: " .. tostring_(value7.JumpPower),
+	Style = 2
+})
+
+local UseJumpPower = t2.value7.UseJumpPower
+
+t2.value23 = v8:CreateLabel({
+	Text = "Using JumpPower: " .. tostring(UseJumpPower),
+	Style = 2
+})
+
+local function v15()
+	local value23 = t2.value23
+	local UseJumpPower2 = t2.value7.UseJumpPower
+
+	value23:Set("Using JumpPower: " .. tostring(UseJumpPower2))
+end
+
+local value23 = t2.value23
+local UseJumpPower2 = t2.value7.UseJumpPower
+
+value23:Set("Using JumpPower: " .. tostring(UseJumpPower2))
+t2.value24 = t2.value7:GetPropertyChangedSignal("UseJumpPower"):Connect(v15)
+
+function t2.value25()
+	local value22 = t2.value22
+	local JumpPower = t2.value7.JumpPower
+
+	value22:Set("Current JumpPower: " .. tostring(JumpPower))
+end
+
+t2.value25()
+t2.value26 = t2.value7:GetPropertyChangedSignal("JumpPower"):Connect(t2.value25)
+
+v8.CreateToggle(v8, {
+	Name = "Loop JumpPower",
+	Description = "Keep JumpPower at the slider value",
+	CurrentValue = false,
+	Callback = function(p5)
+		if p5 then
+			if t2.value20 then
+				t2.value20:Disconnect()
+			end
+
+			t2.value20 = t2.value9.Heartbeat:Connect(function()
+				t2.value7.JumpPower = t2.value21
+			end)
+
+			return
+		end
+
+		if not t2.value20 then
+			t2.value7.JumpPower = 50
+
+			return
+		end
+
+		t2.value20:Disconnect()
+		t2.value7.JumpPower = 50
+	end
+}, "LoopJumpPowerToggle")
+
+v8:CreateSlider({
+	Name = "Loop JumpPower",
+	Range = { 0, 1000 },
+	Increment = 1,
+	CurrentValue = t2.value7.JumpPower,
+	Callback = function(p6)
+		t2.value21 = p6
+	end
+}, "LoopJumpPowerSlider")
+
+t2.value27 = nil
+t2.value28 = false
+v8:CreateToggle({
+	Name = "Infinite Jump",
+	Description = "Allows you to jump infinitely",
+	CurrentValue = false,
+	Callback = function(p7)
+		if p7 then
+			if t2.value27 then
+				t2.value27:Disconnect()
+			end
+
+			t2.value28 = false
+			t2.value27 = t2.value10.JumpRequest:Connect(function()
+				if t2.value28 then
+					return
+				end
+
+				t2.value7:ChangeState(Enum.HumanoidStateType.Jumping)
+				task.wait()
+			end)
+
+			return
+		end
+
+		if not t2.value27 then
+			return
+		end
+
+		t2.value27:Disconnect()
+	end
+}, "InfJumpToggle")
+
+v8:CreateDivider()
+
+local _ = t2.value7.JumpHeight
+local v23 = t2.value7.JumpHeight * 10 + 0.5
+local v24 = math.floor(v23) / 10
+
+t2.value29 = v8:CreateLabel({
+	Text = "Current JumpHeight: " .. tostring(v24),
+	Style = 2
+})
+
+function t2.value30()
+	local value29 = t2.value29
+	local tostring_2 = tostring
+	local v27 = t2.value7.JumpHeight * 10 + 0.5
+
+	value29:Set("Current JumpHeight: " .. tostring_2(math.floor(v27) / 10))
+end
+
+t2.value30()
+t2.value31 = t2.value7:GetPropertyChangedSignal("JumpHeight"):Connect(t2.value30)
+t2.value32 = not t2.value7.UseJumpPower
+
+v8.CreateToggle(v8, {
+	Name = "Use JumpHeight",
+	Description = "use jump height instead of jump power (UsingJumpPower = false)",
+	CurrentValue = not t2.value7.UseJumpPower,
+	Callback = function(p8)
+		t2.value7.UseJumpPower = not p8
+		t2.value32 = p8
+	end
+}, "UsingJumpHeightButton")
+
+t2.value33 = 0
+
+local v28 = t2.value7.JumpHeight * 10 + 0.5
+
+v8:CreateSlider({
+	Name = "JumpHeight",
+	Range = { 0, 500 },
+	Increment = 1,
+	CurrentValue = math.floor(v28) / 10,
+	Callback = function(p9)
+		t2.value33 = p9
+		t2.value7.JumpHeight = p9
+	end
+}, "JumpHeightSlider")
+
+v8:CreateDivider()
+t2.value34 = workspace.Gravity
+
+local v29 = workspace.Gravity * 10 + 0.5
+local v30 = math.floor(v29) / 10
+local v31 = v8:CreateLabel({
+	Text = "Current Gravity: " .. tostring(v30),
+	Style = 2
+})
+
+t2.value35 = nil
+t2.value35 = v31
+
+function t2.value36()
+	local value35 = t2.value35
+	local tostring_2 = tostring
+	local v34 = workspace.Gravity * 10 + 0.5
+
+	value35:Set("Current Gravity: " .. tostring_2(math.floor(v34) / 10))
+end
+
+t2.value36()
+t2.value37 = workspace:GetPropertyChangedSignal("Gravity"):Connect(t2.value36)
+
+local floor = math.floor
+local Gravity = workspace.Gravity
+
+v8.CreateSlider(v8, {
+	Name = "Gravity",
+	Range = { 0, 1000 },
+	Increment = 0.1,
+	CurrentValue = floor(Gravity * 10 + 0.5) / 10,
+	Callback = function(p10)
+		workspace.Gravity = p10
+	end
+}, "GravitySlider")
+
+v8.CreateButton(v8, {
+	Name = "Default Gravity",
+	Description = "Default Gravity",
+	Callback = function()
+		workspace.Gravity = t2.value34
+	end
+})
+
+v8:CreateDivider()
+
+local FieldOfView = workspace.CurrentCamera.FieldOfView
+local v38 = v8:CreateLabel({
+	Text = "Current Camera FOV: " .. tostring(FieldOfView),
+	Style = 2
+})
+
+t2.value38 = nil
+t2.value38 = v38
+
+function t2.value39()
+	local value38 = t2.value38
+	local FieldOfView2 = workspace.CurrentCamera.FieldOfView
+
+	value38:Set("Current Camera FOV: " .. tostring(FieldOfView2))
+end
+
+t2.value39()
+t2.value40 = workspace.CurrentCamera:GetPropertyChangedSignal("FieldOfView"):Connect(t2.value39)
+
+v8:CreateSlider({
+	Name = "Camera FOV",
+	Range = { 1, 120 },
+	Increment = 1,
+	CurrentValue = workspace.CurrentCamera.FieldOfView,
+	Callback = function(p11)
+		workspace.CurrentCamera.FieldOfView = p11
+	end
+}, "FOVSlider")
+
+v8:CreateDivider()
+t2.value41 = t2.value7.HipHeight
+
+local tostring_2 = tostring
+local math_ = math
+local v43 = v8.CreateLabel(v8, {
+	Text = "Current HipHeight: " .. tostring_2(math_.floor(t2.value7.HipHeight * 10 + 0.5) / 10),
+	Style = 2
+})
+
+t2.value42 = nil
+t2.value42 = v43
+
+function t2.value43()
+	t2.value42:Set("Current HipHeight: " .. tostring(math.floor(t2.value7.HipHeight * 10 + 0.5) / 10))
+end
+
+t2.value43()
+t2.value44 = t2.value7:GetPropertyChangedSignal("HipHeight"):Connect(t2.value43)
+
+local t3 = {
+	Name = "Hip Height",
+	Range = { 0, 500 },
+	Increment = 0.1,
+	CurrentValue = t2.value41,
+	Callback = function(p12)
+		t2.value41 = p12
+		t2.value7.HipHeight = p12
+	end
+}
+
+v8.CreateSlider(v8, t3, "HipHeightSlider")
+
+local v45 = v5:CreateTab({
+	Name = "Exploits",
+	Icon = "dangerous",
+	ImageSource = "Material",
+	ShowTitle = false
+})
+
+v45:CreateLabel({
+	Text = "Exploits",
+	Style = 1
+})
+
+local value11 = t2.value11
+
+v45.CreateToggle(v45, {
+	Name = "No Dash Cooldown",
+	Description = "Removes dash cooldown",
+	CurrentValue = value11:GetAttribute("NoDashCooldown"),
+	Callback = function(p13)
+		t2.value11:SetAttribute("NoDashCooldown", p13)
+	end
+}, "NoDashCooldownToggle")
+
+t2.value45 = false
+
+function t2.value46(_, p14)
+	local Animator = t2.value7 and t2.value7:FindFirstChildWhichIsA("Animator")
+
+	if not Animator then
+		return
+	end
+
+	for _, v in ipairs(Animator:GetPlayingAnimationTracks()) do
+		local Animation = v.Animation
+
+		if Animation then
+			Animation = v.Animation.AnimationId == "rbxassetid://" .. tostring(p14)
+		end
+
+		if Animation then
+			v:Stop()
+		end
+	end
+end
+
+function t2.value47(_, p15)
+	local Animator = t2.value7 and t2.value7:FindFirstChildWhichIsA("Animator")
+
+	if not Animator then
+		return false
+	end
+
+	local GetPlayingAnimationTracks = Animator.GetPlayingAnimationTracks
+
+	for _, v in ipairs(GetPlayingAnimationTracks(Animator)) do
+		local Animation = v.Animation
+
+		if Animation then
+			Animation = v.Animation.AnimationId == "rbxassetid://" .. tostring(p15)
+		end
+
+		if Animation then
+			return true
+		end
+	end
+
+	return false
+end
+
+local value6 = t2.value6
+
+t2.value10.InputBegan:Connect(function(input, gameProcessed)
+	if gameProcessed then
+		return
+	end
+
+	if not t2.value45 then
+		return
+	end
+
+	local v57 = input.KeyCode == Enum.KeyCode.Q
+
+	if v57 then
+		v57 = not t2.value10:IsKeyDown(Enum.KeyCode.W)
+
+		if v57 then
+			v57 = not t2.value10:IsKeyDown(Enum.KeyCode.S)
+
+			if v57 then
+				v57 = not t2.value47(value6, 10491993682)
+			end
+		end
+	end
+
+	local dodgevelocity = v57 and t2.value8:FindFirstChild("dodgevelocity")
+
+	if not dodgevelocity then
+		return
+	end
+
+	dodgevelocity:Destroy()
+	t2.value46(value6, 10480793962)
+	t2.value46(value6, 10480796021)
+end)
+
+local t4 = {
+	Name = "no dash endlag",
+	Description = "",
+	CurrentValue = t2.value45,
+	Callback = function(p16)
+		t2.value45 = p16
+	end
+}
+
+v45.CreateToggle(v45, t4, "DashEmoteToggle")
+
+v45:CreateToggle({
+	Name = "No Fatigue",
+	Description = "Removes fatigue",
+	CurrentValue = t2.value11:GetAttribute("NoFatigue"),
+	Callback = function(p17)
+		t2.value11:SetAttribute("NoFatigue", p17)
+	end
+}, "NoFatigueToggle")
+
+v45:CreateDivider()
+
+v45:CreateToggle({
+	Name = "Extra Slots",
+	Description = "Extra emote slots",
+	CurrentValue = t2.value3:GetAttribute("ExtraSlots"),
+	Callback = function(p18)
+		t2.value3:SetAttribute("ExtraSlots", p18)
+	end
+}, "ExtraSlotsToggle")
+
+v45.CreateToggle(v45, {
+	Name = "Emote Search Bar",
+	Description = "Unlock emote search bar",
+	CurrentValue = t2.value3:GetAttribute("EmoteSearchBar"),
+	Callback = function(p19)
+		t2.value3:SetAttribute("Emote
